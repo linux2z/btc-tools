@@ -1,29 +1,41 @@
-# Python Bitcoin Utilities (`btc-tools`)
+<p align="center">
+  <img src="assets/banner.svg" alt="btc-tools banner" width="100%" />
+</p>
 
-A collection of Python utilities for deriving legacy Bitcoin (P2PKH) addresses and private keys from UTF-8 word lists and checking address balances against public blockchain APIs.
+<h1 align="center">🪙 btc-tools — Python Bitcoin Utilities</h1>
 
-## Available Scripts
+<p align="center">
+  <strong>Derive legacy Bitcoin (P2PKH) addresses &amp; private keys from UTF-8 word lists and scan balances in fast batches with automatic API failover and local WIF export.</strong>
+</p>
 
-| File | Purpose | Primary API(s) | Output File |
-| :--- | :--- | :--- | :--- |
-| `Word_To_Btcaddress.py` | Word-to-BTC P2PKH address & hex private key converter | Offline | `<input_stem>_YYYY-MM-DD_HH-MM-SS<ext>` |
-| `fastbtcaddressfinder.py` | Fast batch BTC address balance & WIF finder (`BATCH_SIZE = 80`) with single-address failover | `blockchain.info/balance` -> `mempool.space/api`, `blockstream.info/api` | `cracked_<input_stem>_YYYY-MM-DD_HH-MM-SS<ext>` |
-| `btcaddressfinder.py` | Sequential single-address BTC balance & WIF finder with endpoint failover | `mempool.space/api`, `blockstream.info/api` | `address_balance_check_YYYY-MM-DD_HH-MM-SS.txt` |
-
-> **Security Note:** Deriving private keys from single words or low-entropy passphrases (brainwallets) is cryptographically unsafe for storing funds. Use these utilities strictly for educational cryptography, auditing weak passphrases, or recovering your own keys. Never commit generated key files or word lists to version control.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+" />
+  <img src="https://img.shields.io/badge/Curve-secp256k1-F7931A?style=for-the-badge&logo=bitcoin&logoColor=white" alt="secp256k1" />
+  <img src="https://img.shields.io/badge/Encoding-Base58Check%20%7C%20WIF-10B981?style=for-the-badge" alt="Base58Check and WIF" />
+  <img src="https://img.shields.io/badge/APIs-blockchain.info%20%7C%20mempool%20%7C%20blockstream-0EA5E9?style=for-the-badge" alt="Blockchain APIs" />
+</p>
 
 ---
 
-## Requirements & Setup
+## 📦 Available Scripts
 
-- **Python 3.10+** (uses PEP 604 union types such as `int | None` and `str | None`)
-- **Tkinter** (included with standard Windows/macOS Python installers; on Debian/Ubuntu Linux, install `python3-tk` if missing)
-- Python packages listed in [`requirements.txt`](requirements.txt):
-  - `base58`
-  - `ecdsa`
-  - `requests`
+| Script | Purpose | Primary API(s) | Output File |
+| :--- | :--- | :--- | :--- |
+| 🔑 [`Word_To_Btcaddress.py`](Word_To_Btcaddress.py) | Word-to-BTC P2PKH (`1...`) address & hex private key converter | Offline | `<input_stem>_YYYY-MM-DD_HH-MM-SS<ext>` |
+| ⚡ [`fastbtcaddressfinder.py`](fastbtcaddressfinder.py) | Fast batch BTC address balance & WIF finder (`BATCH_SIZE = 80`) with single-address failover | `blockchain.info/balance` ➡️ `mempool.space/api`, `blockstream.info/api` | `cracked_<input_stem>_YYYY-MM-DD_HH-MM-SS<ext>` |
+| 🔍 [`btcaddressfinder.py`](btcaddressfinder.py) | Sequential single-address BTC balance & WIF finder with endpoint failover | `mempool.space/api`, `blockstream.info/api` | `address_balance_check_YYYY-MM-DD_HH-MM-SS.txt` |
 
-### Installation
+> ⚠️ **Security Note:** Deriving private keys from single words or low-entropy passphrases (brainwallets) is cryptographically unsafe for storing funds. Use these utilities strictly for educational cryptography, auditing weak passphrases, or recovering your own keys. Never commit generated key files or word lists to version control.
+
+---
+
+## 🛠️ Requirements & Setup
+
+- 🐍 **Python 3.10+** (uses PEP 604 union types such as `int | None` and `str | None`)
+- 🖥️ **Tkinter** (included with standard Windows/macOS Python installers; on Debian/Ubuntu Linux, install `python3-tk` if missing)
+- 📚 Python dependencies in [`requirements.txt`](requirements.txt): `base58`, `ecdsa`, `requests`
+
+### 🚀 Installation
 
 ```bash
 # Clone the repository
@@ -43,28 +55,28 @@ pip install -r requirements.txt
 
 ---
 
-## 1. Word-to-BTC Address & Private Key Converter (`Word_To_Btcaddress.py`)
+## 1. 🔑 Word-to-BTC Address & Private Key Converter (`Word_To_Btcaddress.py`)
 
 Reads a `.txt` word list via a Tkinter file dialog, deduplicates entries, logs raw/blank/duplicate line statistics, derives a compressed legacy P2PKH (`1...`) address and 64-character hex private key per unique word, writes `<address>\n<priv_key_hex>\n` pairs to `<input_stem>_YYYY-MM-DD_HH-MM-SS<ext>` (default `.txt`) in the input directory, and verifies `written_lines == converted_count * 2`.
 
-### Usage
+### ▶️ Usage
 
 ```bash
 python Word_To_Btcaddress.py
 ```
 
-#### Configuration (`Word_To_Btcaddress.py`)
+#### ⚙️ Configuration (`Word_To_Btcaddress.py`)
 
 - `VERBOSE = True` — Print every `[index/total]` word, derived address, and hex private key; set to `False` to print progress every `PROGRESS_EVERY` (default `10`) entries.
 
-#### Output Format
+#### 📄 Output Format
 
 ```text
 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa
 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f
 ```
 
-### Cryptographic Workflow (`Word_To_Btcaddress.py`)
+### 🔐 Cryptographic Workflow (`Word_To_Btcaddress.py`)
 
 For each unique non-empty line `word`:
 
@@ -77,23 +89,23 @@ For each unique non-empty line `word`:
 
 ---
 
-## 2. Fast Batch BTC Address Balance & WIF Finder (`fastbtcaddressfinder.py`)
+## 2. ⚡ Fast Batch BTC Address Balance & WIF Finder (`fastbtcaddressfinder.py`)
 
 Reads an address list (or the alternating `<address>\n<priv_key>\n` output generated by `Word_To_Btcaddress.py`), validates that the file contains Bitcoin addresses rather than a plain word list, checks on-chain balances in batches, derives compressed WIF keys locally for matched hex private keys, highlights positive current balances in red, and logs active addresses.
 
-### Usage
+### ▶️ Usage
 
 ```bash
 python fastbtcaddressfinder.py
 ```
 
-1. Select a valid Bitcoin address file in the file dialog.
+1. 📂 Select a valid Bitcoin address file in the file dialog.
    - Files where fewer than `MIN_VALID_ADDRESS_RATIO` (`0.8`, i.e. 80%) of address-slot lines match Base58 (`1...`, `3...`) or Bech32/Bech32m (`bc1...`) formats are rejected, and the dialog re-opens until a valid file is chosen or cancelled.
    - If an address line is immediately followed by a 64-character hex or WIF private key (`5...`, `K...`, `L...`), the private key line is paired with that address, skipped during API lookups, and included in matched output records.
-2. Balances are queried in chunks of `BATCH_SIZE = 80`.
-3. Any address with `total_received > 0` is printed to the console (with `Current Balance` highlighted in red ANSI `\033[91m` when `> 0`) and appended immediately to `cracked_<input_stem>_YYYY-MM-DD_HH-MM-SS<ext>` in the input file's directory.
+2. 📦 Balances are queried in chunks of `BATCH_SIZE = 80`.
+3. 🔴 Any address with `total_received > 0` is printed to the console (with `Current Balance` highlighted in red ANSI `\033[91m` when `> 0`) and appended immediately to `cracked_<input_stem>_YYYY-MM-DD_HH-MM-SS<ext>` in the input file's directory.
 
-#### Configuration (`fastbtcaddressfinder.py`)
+#### ⚙️ Configuration (`fastbtcaddressfinder.py`)
 
 - `START_FROM_ADDRESS = 1` — 1-based address index to start from (`None` prompts interactively in the terminal).
 - `MIN_VALID_ADDRESS_RATIO = 0.8` — Minimum valid address ratio required by `inspect_address_file()`.
@@ -103,7 +115,7 @@ python fastbtcaddressfinder.py
 - `MAX_RETRIES = 2`, `CONNECT_TIMEOUT = 5`, `READ_TIMEOUT = 20` — HTTP retry and timeout settings.
 - `VERBOSE = True` — Print skipped addresses that have never received BTC.
 
-### API & WIF Derivation Workflow (`fastbtcaddressfinder.py`)
+### 🌐 API & WIF Derivation Workflow (`fastbtcaddressfinder.py`)
 
 1. **Input Parsing & Pairing (`inspect_address_file`):**
    - Strips blank lines and walks non-empty lines sequentially.
@@ -129,11 +141,11 @@ python fastbtcaddressfinder.py
 
 ---
 
-## 3. Sequential Single-Address Balance & WIF Finder (`btcaddressfinder.py`)
+## 3. 🔍 Sequential Single-Address Balance & WIF Finder (`btcaddressfinder.py`)
 
 Shares the same file validation, address/private-key pairing, WIF derivation, and `total_received > 0` reporting logic as `fastbtcaddressfinder.py`, but queries addresses one by one directly against `https://mempool.space/api` with automatic failover to `https://blockstream.info/api`.
 
-### Usage
+### ▶️ Usage
 
 ```bash
 python btcaddressfinder.py

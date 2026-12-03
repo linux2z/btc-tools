@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="btc-tools banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1020" />
+      <stop offset="55%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#1a1308" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7931a" />
+      <stop offset="100%" stop-color="#ffbe4f" />
+    </linearGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f7931a" stop-opacity="0" />
+      <stop offset="50%" stop-color="#f7931a" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f7931a" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#f7931a" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="300" rx="18" fill="url(#bgGrad)" />
+  <rect width="1200" height="300" rx="18" fill="url(#grid)" />
+  <circle cx="215" cy="150" r="145" fill="url(#glow)" />
+
+  <!-- Decorative border -->
+  <rect x="2" y="2" width="1196" height="296" rx="16" fill="none" stroke="#f7931a" stroke-opacity="0.25" stroke-width="1.5" />
+
+  <!-- Bitcoin Emblem -->
+  <g transform="translate(145, 80)">
+    <circle cx="70" cy="70" r="64" fill="url(#goldGrad)" />
+    <circle cx="70" cy="70" r="56" fill="none" stroke="#0b1020" stroke-opacity="0.25" stroke-width="2" />
+    <text x="70" y="93" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="76" font-weight="800" fill="#0b1020">&#x20BF;</text>
+  </g>
+
+  <!-- Title & Subtitle -->
+  <text x="325" y="128" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="60" font-weight="800" fill="#f9fafb" letter-spacing="1">
+    btc-tools
+  </text>
+  <text x="327" y="170" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" font-weight="500" fill="#d1d5db">
+    Python Bitcoin Key Derivation, Batch Balance Scanner &amp; WIF Utilities
+  </text>
+
+  <!-- Divider -->
+  <rect x="325" y="192" width="760" height="2" fill="url(#accentLine)" />
+
+  <!-- Feature Pills -->
+  <g font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600">
+    <rect x="325" y="214" width="175" height="34" rx="17" fill="#1f2937" stroke="#f7931a" stroke-opacity="0.45" />
+    <text x="412.5" y="236" text-anchor="middle" fill="#ffbe4f">secp256k1 + P2PKH</text>
+
+    <rect x="514" y="214" width="185" height="34" rx="17" fill="#1f2937" stroke="#38bdf8" stroke-opacity="0.45" />
+    <text x="606.5" y="236" text-anchor="middle" fill="#7dd3fc">Batch 80 + Failover</text>
+
+    <rect x="713" y="214" width="175" height="34" rx="17" fill="#1f2937" stroke="#34d399" stroke-opacity="0.45" />
+    <text x="800.5" y="236" text-anchor="middle" fill="#6ee7b7">Compressed WIF</text>
+
+    <rect x="902" y="214" width="155" height="34" rx="17" fill="#1f2937" stroke="#a78bfa" stroke-opacity="0.45" />
+    <text x="979.5" y="236" text-anchor="middle" fill="#c4b5fd">Python 3.10+</text>
+  </g>
+</svg>
