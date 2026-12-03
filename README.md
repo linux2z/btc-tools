@@ -1,6 +1,6 @@
 # Python Bitcoin Utilities (`btc-tools`)
 
-A collection of Python utilities for deriving legacy Bitcoin (P2PKH) addresses and private keys from UTF-8 word lists and checking address balances or UTXOs against public blockchain APIs.
+A collection of Python utilities for deriving legacy Bitcoin (P2PKH) addresses and private keys from UTF-8 word lists and checking address balances against public blockchain APIs.
 
 ## Available Scripts
 
@@ -9,7 +9,6 @@ A collection of Python utilities for deriving legacy Bitcoin (P2PKH) addresses a
 | `Word_To_Btcaddress.py` | Word-to-BTC P2PKH address & hex private key converter | Offline | `<input_stem>_YYYY-MM-DD_HH-MM-SS<ext>` |
 | `fastbtcaddressfinder.py` | Fast batch BTC address balance & WIF finder (`BATCH_SIZE = 80`) with single-address failover | `blockchain.info/balance` -> `mempool.space/api`, `blockstream.info/api` | `cracked_<input_stem>_YYYY-MM-DD_HH-MM-SS<ext>` |
 | `btcaddressfinder.py` | Sequential single-address BTC balance & WIF finder with endpoint failover | `mempool.space/api`, `blockstream.info/api` | `address_balance_check_YYYY-MM-DD_HH-MM-SS.txt` |
-| `utx api call.py` | Direct word-to-UTXO scanner (derives address + WIF per word and queries UTXOs) | `mempool.space/api` | `btc_utxo_results.txt` |
 
 > **Security Note:** Deriving private keys from single words or low-entropy passphrases (brainwallets) is cryptographically unsafe for storing funds. Use these utilities strictly for educational cryptography, auditing weak passphrases, or recovering your own keys. Never commit generated key files or word lists to version control.
 
@@ -142,18 +141,3 @@ python btcaddressfinder.py
 
 - **Request pacing:** `REQUEST_DELAY = 0.6` seconds, `MAX_RETRIES = 2`, `CONNECT_TIMEOUT = 5`, `READ_TIMEOUT = 15`.
 - **Output file:** Writes `address_balance_check_YYYY-MM-DD_HH-MM-SS.txt` in the input file's directory.
-
----
-
-## 4. Word-to-UTXO Checker (`utx api call.py`)
-
-Combines word-to-key derivation and live UTXO lookup in one pass. For each unique non-empty line in a `.txt` word list, it derives the compressed legacy P2PKH address, 64-char hex private key, and compressed WIF key, then queries `https://mempool.space/api/address/<address>/utxo`.
-
-### Usage
-
-```bash
-python "utx api call.py"
-```
-
-- **Request pacing:** `REQUEST_DELAY = 0.25` seconds, `MAX_RETRIES = 3`, `CONNECT_TIMEOUT = 5`, `READ_TIMEOUT = 15`.
-- **Output file:** Writes matched UTXO entries (word, address, hex private key, WIF, UTXO balance in BTC, and UTXO count) to `btc_utxo_results.txt` in the input file's directory.
