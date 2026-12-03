@@ -33,7 +33,7 @@
 | :---: | :--- | :--- | :--- |
 | **1️⃣** | 🔑 [`word_to_btc_key.py`](word_to_btc_key.py) | Derives compressed `secp256k1` P2PKH (`1...`) addresses & hex private keys from a `.txt` word list (offline) | `<input_stem>_YYYY-MM-DD_HH-MM-SS.txt` |
 | **2️⃣** | ⚡ [`btc_batch_audit.py`](btc_batch_audit.py) | Audits the generated address file in fast batches (`80` at a time) for received & current BTC + derives compressed WIF | `audit_results_<input_stem>_YYYY-MM-DD_HH-MM-SS.txt` |
-| **Alt** | 🔍 [`btcaddressfinder.py`](btcaddressfinder.py) | Sequential 1-by-1 address auditor using `mempool.space` and `blockstream.info` | `address_balance_check_YYYY-MM-DD_HH-MM-SS.txt` |
+| **Alt** | 🐢 [`btc_single_audit.py`](btc_single_audit.py) | Slower sequential 1-by-1 address auditor using `mempool.space` and `blockstream.info` | `address_balance_check_YYYY-MM-DD_HH-MM-SS.txt` |
 | **Check** | 🩺 [`api_health_check.py`](api_health_check.py) | Tests reachability, latency (ms), and JSON structure of all 3 Bitcoin balance APIs | Terminal status summary (`3/3` healthy) |
 | **Sample** | 📝 [`my word.txt`](my%20word.txt) | Ready-to-test sample dictionary (98 sample words + 1 leading blank line) | Input sample for Step 2 |
 
@@ -137,12 +137,12 @@ python btc_batch_audit.py
 
 ---
 
-## 🔍 Alternative: Sequential Auditor (`btcaddressfinder.py`)
+## 🐢 Alternative: Sequential Single-Address Auditor (`btc_single_audit.py`)
 
-If you prefer checking addresses one at a time directly against `mempool.space/api` (with automatic failover to `blockstream.info/api`) without using `blockchain.info`, run:
+If you prefer checking addresses **slowly one at a time** directly against `mempool.space/api` (with automatic failover to `blockstream.info/api`) without using `blockchain.info`, run:
 
 ```bash
-python btcaddressfinder.py
+python btc_single_audit.py
 ```
 
 - Uses the exact same address-file validation, local private-key pairing, compressed WIF conversion, and red balance highlighting.
@@ -178,7 +178,7 @@ python api_health_check.py
    - Build compressed public key: `"02" + X` if `Y` is even, or `"03" + X` if `Y` is odd.
    - Compute `HASH160 = RIPEMD-160(SHA-256(compressed_public_key))`.
    - Prepend mainnet version byte `0x00`, append the first 4 bytes of `SHA-256(SHA-256(payload))`, and Base58-encode.
-3. **Hex Private Key ➡️ Compressed WIF (`btc_batch_audit.py` & `btcaddressfinder.py`):**
+3. **Hex Private Key ➡️ Compressed WIF (`btc_batch_audit.py` & `btc_single_audit.py`):**
    - Take the 32-byte raw private key, prepend `0x80` (mainnet) and append `0x01` (compressed flag).
    - Append the first 4 bytes of `SHA-256(SHA-256(extended))`, then Base58-encode to get a `K...` or `L...` WIF key.
 

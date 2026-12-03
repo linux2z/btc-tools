@@ -230,7 +230,7 @@ def main() -> None:
         print(
             "Status: Primary batch API (blockchain.info) is down/rate-limited, "
             f"but {fallback_working_count} fallback endpoint(s) work. "
-            "fastbtcaddressfinder.py will still work using slower single-address failover."
+            "btc_batch_audit.py will still work using slower single-address failover."
         )
     elif batch_ok and fallback_working_count == 0:
         print(
