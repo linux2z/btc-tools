@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="btc-tools banner" width="100%" />
+  <img src="assets/banner.svg" alt="btc-batch-balance-auditor banner" width="100%" />
 </p>
 
-<h1 align="center">🪙 btc-tools — Beginner-Friendly Bitcoin Key &amp; Balance Utilities</h1>
+<h1 align="center">🪙 btc-batch-balance-auditor — Python Bitcoin Key &amp; Balance Audit Utilities</h1>
 
 <p align="center">
-  <strong>Turn a word list / dictionary (even 100,000+ words) into Bitcoin addresses &amp; private keys, then scan balances in fast 80-address batches with automatic API failover and local WIF export.</strong>
+  <strong>Derive legacy Bitcoin (P2PKH) addresses &amp; private keys from UTF-8 word lists (100K+ words), audit balances in fast 80-address batches with automatic API failover, and export compressed WIF keys locally.</strong>
 </p>
 
 <p align="center">
@@ -22,22 +22,22 @@
 ```text
   📝 Your Word List (.txt)
            │
-           ▼   Step 2: Run Word_To_Btcaddress.py (offline)
+           ▼   Step 2: Run word_to_btc_key.py (offline)
   🔑 Generated Address + Private Key File (<name>_YYYY-MM-DD_HH-MM-SS.txt)
            │
-           ▼   Step 3: Run fastbtcaddressfinder.py (80 addresses per API call)
-  💰 Active & Funded Results (cracked_<name>_YYYY-MM-DD_HH-MM-SS.txt)
+           ▼   Step 3: Run btc_batch_audit.py (80 addresses per API call)
+  💰 Active & Funded Results (audit_results_<name>_YYYY-MM-DD_HH-MM-SS.txt)
 ```
 
 | Order | Script | What It Does | Output File |
 | :---: | :--- | :--- | :--- |
-| **1️⃣** | 🔑 [`Word_To_Btcaddress.py`](Word_To_Btcaddress.py) | Converts your `.txt` word list / dictionary into Bitcoin addresses + hex private keys (offline) | `<input_stem>_YYYY-MM-DD_HH-MM-SS.txt` |
-| **2️⃣** | ⚡ [`fastbtcaddressfinder.py`](fastbtcaddressfinder.py) | Checks the generated address file in fast batches (`80` at a time) for received & current BTC + derives WIF | `cracked_<input_stem>_YYYY-MM-DD_HH-MM-SS.txt` |
-| **Alt** | 🔍 [`btcaddressfinder.py`](btcaddressfinder.py) | Slower 1-by-1 address checker using only `mempool.space` and `blockstream.info` | `address_balance_check_YYYY-MM-DD_HH-MM-SS.txt` |
-| **Check** | 🩺 [`Api_Health_check.py`](Api_Health_check.py) | Tests reachability, latency (ms), and JSON structure of all 3 Bitcoin balance APIs | Terminal status summary (`3/3` healthy) |
+| **1️⃣** | 🔑 [`word_to_btc_key.py`](word_to_btc_key.py) | Derives compressed `secp256k1` P2PKH (`1...`) addresses & hex private keys from a `.txt` word list (offline) | `<input_stem>_YYYY-MM-DD_HH-MM-SS.txt` |
+| **2️⃣** | ⚡ [`btc_batch_audit.py`](btc_batch_audit.py) | Audits the generated address file in fast batches (`80` at a time) for received & current BTC + derives compressed WIF | `audit_results_<input_stem>_YYYY-MM-DD_HH-MM-SS.txt` |
+| **Alt** | 🔍 [`btcaddressfinder.py`](btcaddressfinder.py) | Sequential 1-by-1 address auditor using `mempool.space` and `blockstream.info` | `address_balance_check_YYYY-MM-DD_HH-MM-SS.txt` |
+| **Check** | 🩺 [`api_health_check.py`](api_health_check.py) | Tests reachability, latency (ms), and JSON structure of all 3 Bitcoin balance APIs | Terminal status summary (`3/3` healthy) |
 | **Sample** | 📝 [`my word.txt`](my%20word.txt) | Ready-to-test sample dictionary (98 sample words + 1 leading blank line) | Input sample for Step 2 |
 
-> ⚠️ **Security Note:** Deriving private keys from single words or low-entropy passphrases (brainwallets) is unsafe for storing funds. Use these utilities strictly for learning Bitcoin cryptography, testing weak passphrases, or recovering your own keys. Never share or commit your word lists, key files, or output files.
+> ⚠️ **Security Note:** Deriving private keys from single words or low-entropy passphrases (brainwallets) is unsafe for storing funds. Use these utilities strictly for learning Bitcoin cryptography, auditing weak passphrases, or recovering your own keys. Never share or commit your word lists, key files, or audit outputs.
 
 ---
 
@@ -53,8 +53,8 @@ Open **PowerShell / Terminal** and run:
 
 ```bash
 # 1. Download this repository and enter the folder
-git clone https://github.com/linux2z/btc-tools.git
-cd btc-tools
+git clone https://github.com/linux2z/btc-batch-balance-auditor.git
+cd btc-batch-balance-auditor
 
 # 2. (Recommended) Create and activate a virtual environment
 python -m venv .venv
@@ -72,12 +72,12 @@ pip install -r requirements.txt
 
 ---
 
-## 🔑 Step 2: Convert Your Word Dictionary (`Word_To_Btcaddress.py`)
+## 🔑 Step 2: Convert Your Word Dictionary (`word_to_btc_key.py`)
 
 A sample dictionary file ([`my word.txt`](my%20word.txt), containing 98 sample words and 1 blank line) is included so you can test right away—or prepare any `.txt` word list with **one word or passphrase per line** (works smoothly with small lists or large dictionaries like **100,000+ words**).
 
 ```bash
-python Word_To_Btcaddress.py
+python word_to_btc_key.py
 ```
 
 ### What Happens When You Run It
@@ -94,7 +94,7 @@ python Word_To_Btcaddress.py
    After finishing, it automatically checks that `Output Lines Written == Converted Pairs × 2`.
 
 > 🚀 **Tip for 100K+ Word Dictionaries:**
-> In `Word_To_Btcaddress.py`, `VERBOSE` is set to `True` by default (prints every single word in the terminal). For very large lists (e.g., 100,000 words), open `Word_To_Btcaddress.py` and change:
+> In `word_to_btc_key.py`, `VERBOSE` is set to `True` by default (prints every single word in the terminal). For very large lists (e.g., 100,000 words), open `word_to_btc_key.py` and change:
 > ```python
 > VERBOSE = False
 > PROGRESS_EVERY = 1000  # prints a milestone every 1,000 words for much faster console output
@@ -102,18 +102,18 @@ python Word_To_Btcaddress.py
 
 ---
 
-## ⚡ Step 3: Check Balances & Extract WIF Keys (`fastbtcaddressfinder.py`)
+## ⚡ Step 3: Batch Audit Balances & Export WIF Keys (`btc_batch_audit.py`)
 
-Once `Word_To_Btcaddress.py` finishes creating your timestamped address file, run the fast batch checker:
+Once `word_to_btc_key.py` finishes creating your timestamped address file, run the fast batch auditor:
 
 ```bash
-python fastbtcaddressfinder.py
+python btc_batch_audit.py
 ```
 
 ### What Happens When You Run It
 1. 📂 **Select the generated BTC address file:**
    - Choose the timestamped file created in Step 2 (for example `my word_YYYY-MM-DD_HH-MM-SS.txt`, **not** the raw `my word.txt` word list).
-   - **Built-in mistake protection:** `inspect_address_file()` checks that at least **80%** (`MIN_VALID_ADDRESS_RATIO = 0.8`) of address lines are real Bitcoin addresses (`1...`, `3...`, or `bc1...`). If you accidentally select a word list, it rejects it and lets you pick again.
+   - **Built-in validation:** `inspect_address_file()` checks that at least **80%** (`MIN_VALID_ADDRESS_RATIO = 0.8`) of address lines are real Bitcoin addresses (`1...`, `3...`, or `bc1...`). If you accidentally select a word list, it rejects it and lets you pick again.
    - **Private keys stay local:** When an address line is followed by its 64-character hex (or WIF) private key on the next line, the script pairs them in memory and **skips the private key during API calls**—your private keys are never sent over the network.
 2. 🌐 **Queries balances via two API layers:**
    - **Primary fast batch endpoint (`https://blockchain.info/balance`):** Sends **80 addresses in a single request** (`BATCH_SIZE = 80`, pausing `BATCH_DELAY = 1.0`s between batches) to fetch **total received coins (`total_received`)**, **current coins (`final_balance`)**, and transaction count (`n_tx`), calculating `total_sent = max(0, total_received - final_balance)`.
@@ -123,9 +123,9 @@ python fastbtcaddressfinder.py
    - Whenever an address has received BTC (`total_received > 0`), the script:
      - Converts the paired 64-char hex private key locally into a **compressed WIF private key** (`K...` or `L...`) ready for wallet import.
      - Prints the match in the terminal (highlighting **Current Balance** in **red** if `> 0` BTC).
-     - Appends the full record immediately to `cracked_<input_stem>_YYYY-MM-DD_HH-MM-SS.txt` in the same folder so progress is saved even if you stop early.
+     - Appends the full record immediately to `audit_results_<input_stem>_YYYY-MM-DD_HH-MM-SS.txt` in the same folder so progress is saved even if you stop early.
 
-### ⚙️ Useful Settings in `fastbtcaddressfinder.py`
+### ⚙️ Useful Settings in `btc_batch_audit.py`
 
 | Setting | Default | What It Controls |
 | :--- | :--- | :--- |
@@ -137,7 +137,7 @@ python fastbtcaddressfinder.py
 
 ---
 
-## 🔍 Alternative: Sequential Checker (`btcaddressfinder.py`)
+## 🔍 Alternative: Sequential Auditor (`btcaddressfinder.py`)
 
 If you prefer checking addresses one at a time directly against `mempool.space/api` (with automatic failover to `blockstream.info/api`) without using `blockchain.info`, run:
 
@@ -150,12 +150,12 @@ python btcaddressfinder.py
 
 ---
 
-## 🩺 API Health Check (`Api_Health_check.py`)
+## 🩺 API Health Check (`api_health_check.py`)
 
-Before running a long balance scan, you can run this quick diagnostic script (requires only `requests`) to verify that all three Bitcoin APIs are reachable, responsive, and returning the expected JSON fields:
+Before running a long balance audit, you can run this quick diagnostic script (requires only `requests`) to verify that all three Bitcoin APIs are reachable, responsive, and returning the expected JSON fields:
 
 ```bash
-python Api_Health_check.py
+python api_health_check.py
 ```
 
 - Queries the genesis address (`TEST_ADDRESS = "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"`) using a single `requests.Session()`.
@@ -170,15 +170,15 @@ python Api_Health_check.py
 <details>
 <summary>Click to expand the step-by-step math used by both scripts</summary>
 
-1. **Word ➡️ Private Key (`Word_To_Btcaddress.py`):**
+1. **Word ➡️ Private Key (`word_to_btc_key.py`):**
    - Encode the word as UTF-8 bytes and take `SHA-256` ➡️ 32-byte private key.
    - Verify `1 <= int(private_key) < SECP256k1.order`.
-2. **Private Key ➡️ Legacy `1...` P2PKH Address (`Word_To_Btcaddress.py`):**
+2. **Private Key ➡️ Legacy `1...` P2PKH Address (`word_to_btc_key.py`):**
    - Multiply the `secp256k1` generator point by the private key to get `(X, Y)`.
    - Build compressed public key: `"02" + X` if `Y` is even, or `"03" + X` if `Y` is odd.
    - Compute `HASH160 = RIPEMD-160(SHA-256(compressed_public_key))`.
    - Prepend mainnet version byte `0x00`, append the first 4 bytes of `SHA-256(SHA-256(payload))`, and Base58-encode.
-3. **Hex Private Key ➡️ Compressed WIF (`fastbtcaddressfinder.py` & `btcaddressfinder.py`):**
+3. **Hex Private Key ➡️ Compressed WIF (`btc_batch_audit.py` & `btcaddressfinder.py`):**
    - Take the 32-byte raw private key, prepend `0x80` (mainnet) and append `0x01` (compressed flag).
    - Append the first 4 bytes of `SHA-256(SHA-256(extended))`, then Base58-encode to get a `K...` or `L...` WIF key.
 

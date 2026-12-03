@@ -14,7 +14,7 @@ __pycache__/
 .vscode/
 
 # Generated output files and word/address lists
-cracked_*.txt
+audit_results_*.txt
 address_balance_check_*.txt
 *_[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]_[0-9][0-9]-[0-9][0-9]-[0-9][0-9].txt
 words*.txt

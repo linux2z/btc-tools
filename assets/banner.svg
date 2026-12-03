@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="btc-tools banner">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="btc-batch-balance-auditor banner">
   <defs>
     <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0b1020" />
@@ -39,11 +39,11 @@
   </g>
 
   <!-- Title & Subtitle -->
-  <text x="325" y="128" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="60" font-weight="800" fill="#f9fafb" letter-spacing="1">
-    btc-tools
+  <text x="325" y="124" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="46" font-weight="800" fill="#f9fafb" letter-spacing="0.5">
+    btc-batch-balance-auditor
   </text>
-  <text x="327" y="170" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" font-weight="500" fill="#d1d5db">
-    Python Bitcoin Key Derivation, Batch Balance Scanner &amp; WIF Utilities
+  <text x="327" y="168" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="22" font-weight="500" fill="#d1d5db">
+    Python secp256k1 Key Derivation, Batch Balance Auditor &amp; API Health Utilities
   </text>
 
   <!-- Divider -->

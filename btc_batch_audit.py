@@ -272,9 +272,9 @@ def build_timestamped_output_file(input_file_path: str) -> str:
     if not ext:
         ext = ".txt"
 
-    # Build cracked_<input_filename>_YYYY-MM-DD_HH-MM-SS<ext>
+    # Build audit_results_<input_filename>_YYYY-MM-DD_HH-MM-SS<ext>
     timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-    return os.path.join(folder, f"cracked_{stem}_{timestamp}{ext}")
+    return os.path.join(folder, f"audit_results_{stem}_{timestamp}{ext}")
 
 
 # ============================================================
@@ -492,7 +492,7 @@ def main() -> None:
     start_index = resolve_start_index(len(address_pairs))
     pairs_to_process = address_pairs[start_index - 1 :]
 
-    # Create timestamped output report file: cracked_<input_filename>_YYYY-MM-DD_HH-MM-SS<ext>
+    # Create timestamped output report file: audit_results_<input_filename>_YYYY-MM-DD_HH-MM-SS<ext>
     output_file = build_timestamped_output_file(file_path)
 
     # Write report header
