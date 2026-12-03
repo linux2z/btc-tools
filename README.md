@@ -34,6 +34,7 @@
 | **1️⃣** | 🔑 [`Word_To_Btcaddress.py`](Word_To_Btcaddress.py) | Converts your `.txt` word list / dictionary into Bitcoin addresses + hex private keys (offline) | `<input_stem>_YYYY-MM-DD_HH-MM-SS.txt` |
 | **2️⃣** | ⚡ [`fastbtcaddressfinder.py`](fastbtcaddressfinder.py) | Checks the generated address file in fast batches (`80` at a time) for received & current BTC + derives WIF | `cracked_<input_stem>_YYYY-MM-DD_HH-MM-SS.txt` |
 | **Alt** | 🔍 [`btcaddressfinder.py`](btcaddressfinder.py) | Slower 1-by-1 address checker using only `mempool.space` and `blockstream.info` | `address_balance_check_YYYY-MM-DD_HH-MM-SS.txt` |
+| **Check** | 🩺 [`api_health_check.py`](api_health_check.py) | Tests reachability, latency (ms), and JSON structure of all 3 Bitcoin balance APIs | Terminal status summary (`3/3` healthy) |
 | **Sample** | 📝 [`my word.txt`](my%20word.txt) | Ready-to-test sample dictionary (98 sample words + 1 leading blank line) | Input sample for Step 2 |
 
 > ⚠️ **Security Note:** Deriving private keys from single words or low-entropy passphrases (brainwallets) is unsafe for storing funds. Use these utilities strictly for learning Bitcoin cryptography, testing weak passphrases, or recovering your own keys. Never share or commit your word lists, key files, or output files.
@@ -146,6 +147,21 @@ python btcaddressfinder.py
 
 - Uses the exact same address-file validation, local private-key pairing, compressed WIF conversion, and red balance highlighting.
 - Pauses `REQUEST_DELAY = 0.6` seconds between requests and saves hits to `address_balance_check_YYYY-MM-DD_HH-MM-SS.txt`.
+
+---
+
+## 🩺 API Health Check (`api_health_check.py`)
+
+Before running a long balance scan, you can run this quick diagnostic script (requires only `requests`) to verify that all three Bitcoin APIs are reachable, responsive, and returning the expected JSON fields:
+
+```bash
+python api_health_check.py
+```
+
+- Queries the genesis address (`TEST_ADDRESS = "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"`) using a single `requests.Session()`.
+- Checks the primary batch endpoint (`https://blockchain.info/balance`) for `final_balance`, `total_received`, and `n_tx`.
+- Checks both Esplora fallback endpoints (`https://mempool.space/api` and `https://blockstream.info/api`) for `chain_stats` and `mempool_stats` (`funded_txo_sum`, `spent_txo_sum`, `tx_count`).
+- Prints per-endpoint latency (ms), HTTP status, BTC stats, and a final `working_count/total_apis` summary with troubleshooting notes if any endpoint fails.
 
 ---
 
