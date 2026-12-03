@@ -22,3 +22,4 @@ wordlist*.txt
 addresses*.txt
 *.txt
 !requirements.txt
+!my word.txt

@@ -34,6 +34,7 @@
 | **1️⃣** | 🔑 [`Word_To_Btcaddress.py`](Word_To_Btcaddress.py) | Converts your `.txt` word list / dictionary into Bitcoin addresses + hex private keys (offline) | `<input_stem>_YYYY-MM-DD_HH-MM-SS.txt` |
 | **2️⃣** | ⚡ [`fastbtcaddressfinder.py`](fastbtcaddressfinder.py) | Checks the generated address file in fast batches (`80` at a time) for received & current BTC + derives WIF | `cracked_<input_stem>_YYYY-MM-DD_HH-MM-SS.txt` |
 | **Alt** | 🔍 [`btcaddressfinder.py`](btcaddressfinder.py) | Slower 1-by-1 address checker using only `mempool.space` and `blockstream.info` | `address_balance_check_YYYY-MM-DD_HH-MM-SS.txt` |
+| **Sample** | 📝 [`my word.txt`](my%20word.txt) | Ready-to-test sample dictionary (98 sample words + 1 leading blank line) | Input sample for Step 2 |
 
 > ⚠️ **Security Note:** Deriving private keys from single words or low-entropy passphrases (brainwallets) is unsafe for storing funds. Use these utilities strictly for learning Bitcoin cryptography, testing weak passphrases, or recovering your own keys. Never share or commit your word lists, key files, or output files.
 
@@ -72,19 +73,19 @@ pip install -r requirements.txt
 
 ## 🔑 Step 2: Convert Your Word Dictionary (`Word_To_Btcaddress.py`)
 
-Prepare any `.txt` word list / dictionary file with **one word or passphrase per line** (works smoothly with small lists or large dictionaries like **100,000+ words**).
+A sample dictionary file ([`my word.txt`](my%20word.txt), containing 98 sample words and 1 blank line) is included so you can test right away—or prepare any `.txt` word list with **one word or passphrase per line** (works smoothly with small lists or large dictionaries like **100,000+ words**).
 
 ```bash
 python Word_To_Btcaddress.py
 ```
 
 ### What Happens When You Run It
-1. 📂 **Pick your word list:** A file picker window opens—select your `.txt` dictionary file.
-2. 🧹 **Automatic cleanup:** It reads the file, removes blank lines and duplicate words, and prints how many raw, blank, duplicate, and unique words were found.
+1. 📂 **Pick your word list:** A file picker window opens—select [`my word.txt`](my%20word.txt) (or your own `.txt` dictionary file).
+2. 🧹 **Automatic cleanup:** It reads the file, removes blank lines and duplicate words, and prints how many raw, blank, duplicate, and unique words were found (for `my word.txt`: `99` raw lines, `1` blank skipped, `98` unique words).
 3. ⚙️ **Generates keys & addresses offline:** For every unique word, it computes:
    - A **legacy Bitcoin address** (`1...`)
    - Its matching **64-character hex private key**
-4. 💾 **Saves & verifies:** Writes each pair on two lines into a timestamped file in the **same folder as your word list** (e.g. `dictionary_2026-12-03_21-10-00.txt`):
+4. 💾 **Saves & verifies:** Writes each pair on two lines into a timestamped file in the **same folder as your word list** (e.g. `my word_2026-12-03_21-10-00.txt`):
    ```text
    1xm4vFerV3pSgvBFkyzLgT1Ew3HQYrS1V
    ...64-char hex private key...
@@ -110,7 +111,7 @@ python fastbtcaddressfinder.py
 
 ### What Happens When You Run It
 1. 📂 **Select the generated BTC address file:**
-   - Choose the `<your_words>_YYYY-MM-DD_HH-MM-SS.txt` file created in Step 2 (**not** your raw word list).
+   - Choose the timestamped file created in Step 2 (for example `my word_YYYY-MM-DD_HH-MM-SS.txt`, **not** the raw `my word.txt` word list).
    - **Built-in mistake protection:** `inspect_address_file()` checks that at least **80%** (`MIN_VALID_ADDRESS_RATIO = 0.8`) of address lines are real Bitcoin addresses (`1...`, `3...`, or `bc1...`). If you accidentally select a word list, it rejects it and lets you pick again.
    - **Private keys stay local:** When an address line is followed by its 64-character hex (or WIF) private key on the next line, the script pairs them in memory and **skips the private key during API calls**—your private keys are never sent over the network.
 2. 🌐 **Queries balances via two API layers:**
