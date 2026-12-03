@@ -34,7 +34,7 @@
 | **1️⃣** | 🔑 [`Word_To_Btcaddress.py`](Word_To_Btcaddress.py) | Converts your `.txt` word list / dictionary into Bitcoin addresses + hex private keys (offline) | `<input_stem>_YYYY-MM-DD_HH-MM-SS.txt` |
 | **2️⃣** | ⚡ [`fastbtcaddressfinder.py`](fastbtcaddressfinder.py) | Checks the generated address file in fast batches (`80` at a time) for received & current BTC + derives WIF | `cracked_<input_stem>_YYYY-MM-DD_HH-MM-SS.txt` |
 | **Alt** | 🔍 [`btcaddressfinder.py`](btcaddressfinder.py) | Slower 1-by-1 address checker using only `mempool.space` and `blockstream.info` | `address_balance_check_YYYY-MM-DD_HH-MM-SS.txt` |
-| **Check** | 🩺 [`api_health_check.py`](api_health_check.py) | Tests reachability, latency (ms), and JSON structure of all 3 Bitcoin balance APIs | Terminal status summary (`3/3` healthy) |
+| **Check** | 🩺 [`Api_Health_check.py`](Api_Health_check.py) | Tests reachability, latency (ms), and JSON structure of all 3 Bitcoin balance APIs | Terminal status summary (`3/3` healthy) |
 | **Sample** | 📝 [`my word.txt`](my%20word.txt) | Ready-to-test sample dictionary (98 sample words + 1 leading blank line) | Input sample for Step 2 |
 
 > ⚠️ **Security Note:** Deriving private keys from single words or low-entropy passphrases (brainwallets) is unsafe for storing funds. Use these utilities strictly for learning Bitcoin cryptography, testing weak passphrases, or recovering your own keys. Never share or commit your word lists, key files, or output files.
@@ -150,12 +150,12 @@ python btcaddressfinder.py
 
 ---
 
-## 🩺 API Health Check (`api_health_check.py`)
+## 🩺 API Health Check (`Api_Health_check.py`)
 
 Before running a long balance scan, you can run this quick diagnostic script (requires only `requests`) to verify that all three Bitcoin APIs are reachable, responsive, and returning the expected JSON fields:
 
 ```bash
-python api_health_check.py
+python Api_Health_check.py
 ```
 
 - Queries the genesis address (`TEST_ADDRESS = "1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa"`) using a single `requests.Session()`.
